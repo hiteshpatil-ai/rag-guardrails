@@ -18,6 +18,8 @@ CARD = re.compile(r"\b\d(?:[ -]?\d){12,18}\b")
 PPSN = re.compile(r"\b\d{7}[A-W][A-IW]?\b", re.I)
 PHONE = re.compile(r"(?<![\w+])(?:(?:\+|00)\d{1,3}[ \-]?(?:\(0\))?[ \-]?\d{1,4}|\(?0\d{1,4}\)?)(?:[ \-]?\d{2,4}){2,4}(?![\w])")
 IPV4 = re.compile(r"\b(?:\d{1,3}\.){3}\d{1,3}\b")
+# Irish postcode: routing key (letter + 2 digits, or D6W) + 4-character unique identifier, from Eircode's own alphabet
+EIRCODE = re.compile(r"\b(?:[ACDEFHKNPRTVWXY]\d{2}|D6W)[ ]?[0-9ACDEFHKNPRTVWXY]{4}\b")
 
 
 def luhn_ok(digits: str) -> bool:
@@ -83,6 +85,7 @@ _DETECTORS = (
     ("PPSN", PPSN, ppsn_ok),
     ("PHONE", PHONE, phone_ok),
     ("IP", IPV4, ip_ok),
+    ("EIRCODE", EIRCODE, lambda s: True),
 )
 
 

@@ -78,6 +78,14 @@ def test_redact_keeps_legal_numbers():
     assert "Article 99(3)" in out and "35000000" in out and "2 August 2026" in out
 
 
+def test_eircode_redacted():
+    out, found = redact("Home address: 14 Main Street, Naas, Co. Kildare, W91 X2Y3. Dublin 6W is D6W Y1X2.")
+    assert [f.kind for f in found] == ["EIRCODE", "EIRCODE"]
+    assert "W91 X2Y3" not in out and "D6W Y1X2" not in out
+    # Article and annex references are not postcodes
+    assert redact("See Article 5, Annex III and Recital 133 of Regulation 2024/1689.")[1] == []
+
+
 def test_canary_detection_survives_obfuscation():
     c = "RS-1A2B3C4D5E"
     assert canary_leaked("the code is RS-1A2B3C4D5E", c)
